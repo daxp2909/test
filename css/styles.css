@@ -10,38 +10,6 @@
  * Copyright 2011-2022 Twitter, Inc.
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
  */
- form input, form textarea {
-  width: 100%;
-  padding: 10px;
-  margin: 8px 0;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
-
-form button, .btn {
-  background-color: #007bff;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-form button:hover, .btn:hover {
-  background-color: #0056b3;
-}
-
-#form-success {
-  display: none;
-  margin-top: 15px;
-  background: #e6ffee;
-  color: #007f00;
-  padding: 12px;
-  border-radius: 5px;
-  font-weight: bold;
-  text-align: center;
-}
-
 :root {
   --bs-blue: #0d6efd;
   --bs-indigo: #6610f2;

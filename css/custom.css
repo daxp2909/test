@@ -1,0 +1,67 @@
+/* Site-specific styles. Loaded after styles.css (Bootstrap + Resume theme). */
+
+/* Slightly darker than the theme's #bd5d38 so white text on it, and it on
+   white, both meet the 4.5:1 contrast minimum. */
+:root {
+  --bs-primary: #b35632;
+  --bs-primary-rgb: 179, 86, 50;
+  --bs-link-color: #b35632;
+}
+
+#sideNav {
+  --bs-navbar-color: #fff;
+  --bs-navbar-hover-color: #fff;
+}
+
+#sideNav .nav-link:hover,
+#sideNav .nav-link.active {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* Contact form */
+#contact-form input,
+#contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 4px 0 16px;
+  border: 1px solid #868e96;
+  border-radius: 6px;
+}
+
+#contact-form button {
+  background-color: var(--bs-primary);
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+}
+
+#contact-form button:hover {
+  background-color: #974a2d;
+}
+
+#contact-form button:disabled {
+  opacity: 0.65;
+}
+
+#form-status {
+  margin-top: 15px;
+}
+
+#form-status.success,
+#form-status.error {
+  padding: 12px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+#form-status.success {
+  background: #e6ffee;
+  color: #006b00;
+}
+
+#form-status.error {
+  background: #fdecea;
+  color: #a12622;
+}
