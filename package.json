@@ -1,0 +1,14 @@
+{
+  "name": "dax-patel-resume",
+  "private": true,
+  "scripts": {
+    "start": "http-server -p 8080 -c-1",
+    "lint": "html-validate index.html",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "html-validate": "^11.30.0",
+    "http-server": "^14.1.1"
+  }
+}

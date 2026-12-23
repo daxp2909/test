@@ -32,28 +32,45 @@ window.addEventListener('DOMContentLoaded', event => {
     });
 
 });
+
+// Contact form: submit in the background and report the real outcome
 const form = document.getElementById('contact-form');
-const successMessage = document.getElementById('form-success');
+const formStatus = document.getElementById('form-status');
 
-form.addEventListener('submit', function(e) {
-  e.preventDefault(); // prevent full page reload
+function showFormStatus(type, message) {
+    formStatus.className = type;
+    formStatus.textContent = message;
+}
 
-  const formData = new FormData(form);
+if (form && formStatus) {
+    const submitButton = form.querySelector('button[type="submit"]');
 
-  fetch("https://formsubmit.co/ajax/daxp2909@gmail.com", {
-    method: "POST",
-    body: formData,
-    headers: {
-      'Accept': 'application/json'
-    }
-  }).then(response => {
-    if (response.ok) {
-      form.reset();
-      successMessage.style.display = "block";
-    } else {
-      alert("⚠️ Something went wrong. Please try again.");
-    }
-  }).catch(error => {
-    alert("⚠️ Network error. Please try again.");
-  });
-});
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (submitButton.disabled) return;
+
+        submitButton.disabled = true;
+        showFormStatus('', 'Sending…');
+
+        try {
+            const response = await fetch('https://formsubmit.co/ajax/daxp2909@gmail.com', {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { Accept: 'application/json' },
+            });
+            // A 2xx status alone doesn't mean it was accepted: the body has its own
+            // success flag, which can be a boolean or a string.
+            const result = await response.json();
+            if (!response.ok || String(result.success) !== 'true') {
+                throw new Error(result.message || `Form service returned ${response.status}`);
+            }
+            form.reset();
+            showFormStatus('success', 'Message sent. Thank you!');
+        } catch (error) {
+            console.error('Contact form submission failed:', error);
+            showFormStatus('error', "We couldn't confirm your message was sent. Please email daxp2909@gmail.com instead.");
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+}
